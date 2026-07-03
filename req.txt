@@ -1,0 +1,239 @@
+# Task
+
+Redesign and modernize the existing website https://blockoftime.com/ into a professional, modern, conversion-focused promotional products marketplace and services platform.
+
+# Objective
+
+Transform the current Block of Time website into a clean, modern, premium-looking business website that effectively showcases promotional products, branding services, corporate gifting solutions, and custom merchandise offerings while improving user experience, trust, and lead generation.
+
+# Context
+
+The current website is:
+https://blockoftime.com/
+
+The redesign must use:
+
+* Existing company branding
+* Existing logo
+* Existing company information
+* Existing color palette
+* Existing content where applicable
+* Existing product and service categories
+
+The goal is not to create a completely different brand, but to modernize and elevate the current website while maintaining brand identity.
+
+# Requirements
+
+## Website Type
+
+Promotional Products Marketplace & Branding Services Website
+
+## Core Sections
+
+### Home Page
+
+* Modern hero section
+* Strong value proposition
+* Promotional products showcase
+* Featured categories
+* Corporate gifting solutions
+* Why choose us section
+* Client testimonials
+* Featured brands
+* Call-to-action sections
+* Contact inquiry form
+
+### Products Marketplace
+
+* Product categories
+* Product listing page
+* Product detail page
+* Search functionality
+* Product filtering
+* Request quote functionality
+
+### Services
+
+* Custom branding
+* Promotional merchandise
+* Corporate gifting
+* Print solutions
+* Marketing materials
+* Business branding solutions
+
+### About Us
+
+* Company story
+* Mission & vision
+* Team information
+* Industry experience
+
+### Industries Served
+
+* Corporate
+* Healthcare
+* Education
+* Real Estate
+* Construction
+* Hospitality
+* Nonprofits
+
+### Contact
+
+* Contact form
+* Phone
+* Email
+* Location map
+* Business hours
+
+# Design Refinement
+
+Create a cleaner and more professional visual design than the existing website.
+
+## Design Style
+
+* Modern
+* Professional
+* Corporate
+* Premium
+* Trustworthy
+* Clean
+* Minimal
+* Conversion-focused
+
+## UI Requirements
+
+* Large modern hero banner
+* Better whitespace utilization
+* Modern typography hierarchy
+* Professional iconography
+* Consistent spacing system
+* Modern card designs
+* High-quality imagery
+* Smooth animations
+* Responsive design
+* Accessibility compliant
+
+## Color Usage
+
+Use the same primary brand colors from:
+https://blockoftime.com/
+
+Refine and modernize the implementation while maintaining brand recognition.
+
+## Logo Usage
+
+Use the existing Block of Time logo throughout the website.
+
+# Content Requirements
+
+Use existing website content as the primary source.
+
+Improve:
+
+* Headlines
+* Call-to-actions
+* Content structure
+* Readability
+* Conversion messaging
+
+Create stronger marketing copy where needed while preserving business intent.
+
+# User Experience Goals
+
+* Make services easy to understand
+* Improve navigation
+* Reduce clutter
+* Increase quote requests
+* Improve trust signals
+* Improve product discovery
+* Improve mobile experience
+
+# Technology Stack
+
+Frontend:
+
+* HTML
+
+
+Styling:
+
+* Tailwind CSS
+* ShadCN UI
+
+Animation:
+
+* Framer Motion
+
+Icons:
+
+* Lucide Icons
+
+Forms:
+
+* React Hook Form
+
+# SEO Requirements
+
+* SEO-friendly architecture
+* Schema markup
+* Optimized metadata
+* Proper heading hierarchy
+* Fast page loading
+* Mobile-first design
+
+# Deliverables
+
+1. Complete sitemap
+2. Homepage wireframe
+3. UI/UX recommendations
+4. Modern design system
+5. Typography system
+6. Color system
+7. Component library
+8. Product marketplace layout
+9. Mobile responsive layouts
+10. Conversion optimization recommendations
+
+# Acceptance Criteria
+
+* Looks significantly more modern than the current site
+* Maintains Block of Time brand identity
+* Professional corporate appearance
+* Fully responsive
+* Easy navigation
+* Strong conversion-focused design
+* Improved product discovery
+* Improved lead generation experience
+* Premium visual presentation
+
+# Reference Website
+
+Analyze and use the following as the primary business reference:
+
+https://blockoftime.com/
+
+Use:
+
+* Existing logo
+* Existing colors
+* Existing business information
+* Existing services
+* Existing product categories
+
+Modernize the presentation, layout, UI, UX, and overall visual experience while preserving the Block of Time brand.
+
+# Expected Output
+
+Provide:
+
+1. Complete sitemap
+2. Homepage structure
+3. Detailed UI/UX strategy
+4. Design system specifications
+5. Modern component recommendations
+6. Mobile experience recommendations
+7. Conversion optimization strategy
+8. SEO recommendations
+9. Wireframe descriptions for each page
+10. Complete implementation plan

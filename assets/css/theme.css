@@ -1,0 +1,223 @@
+/* =========================================================================
+   Block of Time — Theme layer
+   Custom bits Tailwind utilities don't cover: fonts, the BOT-tile motif,
+   swatch-chip eyebrows, buttons, and scroll-reveal motion.
+   ========================================================================= */
+
+:root{
+  --ink:#14161B; --ink-soft:#23262F; --muted:#5A5F6B; --faint:#8A8F99;
+  --paper:#FBFAF6; --cloud:#F2F0E9; --line:#E5E2D9;
+  --emerald:#0E9E77; --emerald-bright:#16C08C; --emerald-deep:#0A7A5C; --mint:#E7F4EE;
+  --amber:#C9822B; --amber-tint:#F7ECD9;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:Inter, system-ui, sans-serif;
+}
+::selection{ background:var(--emerald); color:#fff; }
+
+h1,h2,h3,h4,.font-display{ font-family:"Bricolage Grotesque", system-ui, sans-serif; }
+
+/* --- Fluid display type ------------------------------------------------- */
+.display-1{ font-size:clamp(2.6rem,6.4vw,5.3rem); line-height:.98; letter-spacing:-.04em; font-weight:700; }
+.display-2{ font-size:clamp(2rem,4.4vw,3.4rem); line-height:1.02; letter-spacing:-.035em; font-weight:700; }
+.display-3{ font-size:clamp(1.5rem,2.6vw,2.1rem); line-height:1.08; letter-spacing:-.025em; font-weight:700; }
+.lede{ font-size:clamp(1.05rem,1.5vw,1.28rem); line-height:1.6; color:var(--muted); }
+
+/* --- Swatch-chip eyebrow (Pantone-style label = the section's "code") --- */
+.swatch{
+  display:inline-flex; align-items:center; gap:.55rem;
+  font-family:"JetBrains Mono", monospace; font-size:.72rem; font-weight:500;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
+}
+.swatch::before{
+  content:""; width:1.15rem; height:1.15rem; border-radius:6px;
+  background:var(--emerald); box-shadow:inset 0 0 0 3px #fff, 0 0 0 1px var(--line);
+}
+.swatch.amber::before{ background:var(--amber); }
+.swatch.ink::before{ background:var(--ink); }
+.swatch.light::before{ box-shadow:inset 0 0 0 3px rgba(255,255,255,.18), 0 0 0 1px rgba(255,255,255,.22); }
+.swatch.on-dark{ color:rgba(255,255,255,.72); }
+
+/* --- The BOT tile: rounded square that echoes the logo ------------------ */
+.bot-tile{
+  display:grid; place-items:center; border-radius:14px;
+  border:2px solid var(--ink); background:#fff; font-family:"Bricolage Grotesque";
+  font-weight:700; line-height:1;
+}
+
+/* --- Buttons ------------------------------------------------------------ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+  font-weight:600; font-size:.95rem; padding:.85rem 1.5rem; border-radius:999px;
+  border:1px solid transparent; cursor:pointer; transition:transform .25s var(--ease), background .25s, box-shadow .25s, color .2s;
+  will-change:transform;
+}
+.btn:active{ transform:translateY(1px); }
+.btn-primary{ background:var(--ink); color:#fff; }
+.btn-primary:hover{ background:#000; box-shadow:0 14px 30px -14px rgba(20,22,27,.6); transform:translateY(-2px); }
+.btn-accent{ background:var(--emerald); color:#fff; }
+.btn-accent:hover{ background:var(--emerald-deep); box-shadow:0 14px 30px -14px rgba(14,158,119,.7); transform:translateY(-2px); }
+.btn-ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
+.btn-ghost:hover{ border-color:var(--ink); background:#fff; transform:translateY(-2px); }
+.btn-light{ background:#fff; color:var(--ink); }
+.btn-light:hover{ transform:translateY(-2px); box-shadow:0 14px 30px -14px rgba(0,0,0,.35); }
+
+/* --- Cards -------------------------------------------------------------- */
+.card{
+  background:#fff; border:1px solid var(--line); border-radius:18px;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s;
+}
+.card-hover:hover{ transform:translateY(-6px); box-shadow:0 24px 60px -30px rgba(20,22,27,.45); border-color:#DAD6CB; }
+
+.tag{
+  font-family:"JetBrains Mono", monospace; font-size:.68rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--muted); background:var(--cloud);
+  padding:.28rem .6rem; border-radius:7px; border:1px solid var(--line);
+}
+
+/* --- Underline nav link ------------------------------------------------- */
+.navlink{ position:relative; color:var(--ink); font-weight:500; font-size:.95rem; }
+.navlink::after{
+  content:""; position:absolute; left:0; right:100%; bottom:-6px; height:2px;
+  background:var(--emerald); transition:right .3s var(--ease);
+}
+.navlink:hover::after, .navlink[aria-current="page"]::after{ right:0; }
+.navlink[aria-current="page"]{ color:var(--ink); }
+
+/* --- Header shell -------------------------------------------------------- */
+.site-header{ background:#eeeeeddd; backdrop-filter:blur(12px); transition:background .3s, box-shadow .3s, border-color .3s; }
+.site-header.scrolled{ background:#eeeeed; border-bottom:1px solid var(--line); box-shadow:0 8px 30px -24px rgba(20,22,27,.5); }
+
+/* --- Marquee (featured brands) ----------------------------------------- */
+.marquee{ overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+.marquee__track{ display:flex; gap:3.5rem; width:max-content; animation:marquee 34s linear infinite; }
+@keyframes marquee{ to{ transform:translateX(-50%); } }
+.marquee:hover .marquee__track{ animation-play-state:paused; }
+
+/* --- Scroll reveal (gated on .js so no-JS degrades to visible) ---------- */
+.js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in{ opacity:1; transform:none; }
+.js [data-stagger] > *{ opacity:0; transform:translateY(22px); transition:opacity .6s var(--ease), transform .6s var(--ease); }
+[data-stagger].in > *{ opacity:1; transform:none; }
+
+/* --- Grid paper texture for dark sections ------------------------------ */
+.grid-paper{
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:34px 34px;
+}
+
+/* --- Forms -------------------------------------------------------------- */
+.field{ display:flex; flex-direction:column; gap:.45rem; }
+.field label{ font-size:.82rem; font-weight:600; color:var(--ink); }
+.field .req{ color:var(--emerald-deep); }
+.input, .select, .textarea{
+  width:100%; padding:.8rem .95rem; border:1px solid var(--line); border-radius:12px;
+  background:#fff; color:var(--ink); font-size:.95rem; font-family:inherit; transition:border-color .2s, box-shadow .2s;
+}
+.input:focus, .select:focus, .textarea:focus{
+  outline:none; border-color:var(--emerald); box-shadow:0 0 0 4px var(--mint);
+}
+.field .err{ font-size:.75rem; color:#C0392B; min-height:1rem; }
+.field.invalid .input, .field.invalid .select, .field.invalid .textarea{ border-color:#C0392B; box-shadow:0 0 0 4px rgba(192,57,43,.08); }
+
+/* --- HERO: the original "wall of blocks" cover image, modernised -------- */
+.hero{
+  position:relative; overflow:hidden;
+  min-height:clamp(640px, 94vh, 940px); display:grid; place-items:center;
+  background:#ECEBE7;
+}
+.hero__img{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:url("../img/hero-cover.jpg") left center / cover no-repeat fixed;
+}
+.hero__scrim{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 46%, rgba(249,248,244,1) 0%, rgba(249,248,244,.98) 38%, rgba(249,248,244,.7) 62%, rgba(249,248,244,.15) 82%, rgba(249,248,244,0) 92%),
+    linear-gradient(180deg, rgba(251,250,246,.45) 0%, rgba(251,250,246,0) 24%, rgba(251,250,246,0) 58%, rgba(251,250,246,.92) 100%);
+}
+.hero__glow{
+  position:absolute; z-index:2; left:50%; top:44%; transform:translate(-50%,-50%);
+  width:min(720px, 88%); height:320px; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(22,192,140,.40), rgba(22,192,140,0) 72%);
+  filter:blur(10px);
+}
+.hero__content{ position:relative; z-index:3; }
+.hero__content h1{ text-shadow:0 2px 16px rgba(249,248,244,.9), 0 0 2px rgba(249,248,244,.9); }
+.hero__content .lede{ color:var(--ink-soft); font-weight:500; text-shadow:0 1px 10px rgba(249,248,244,.95); }
+.text-glow{ color:var(--ink); text-shadow:0 0 34px rgba(22,192,140,.55), 0 0 2px rgba(22,192,140,.35); }
+
+@media (max-width:860px){
+  .hero__img{ background-position:32% center; background-attachment:scroll; }
+  .hero__scrim{ background:
+    radial-gradient(ellipse 96% 50% at 50% 45%, rgba(249,248,244,1) 0%, rgba(249,248,244,.96) 46%, rgba(249,248,244,.6) 72%, rgba(249,248,244,.2) 92%),
+    linear-gradient(180deg, rgba(251,250,246,.5) 0%, rgba(251,250,246,0) 30%, rgba(251,250,246,.92) 100%); }
+}
+@media (prefers-reduced-motion: reduce){ .hero__img{ background-attachment:scroll; } }
+
+/* --- Hero, shorter variant for inner pages ------------------------------- */
+.hero--page{ min-height:clamp(420px, 62vh, 620px); }
+
+/* --- Pricing / packages ------------------------------------------------- */
+.price-card{ position:relative; background:#fff; border:1px solid var(--line); border-radius:18px; transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+.price-card:hover{ transform:translateY(-6px); box-shadow:0 24px 60px -30px rgba(20,22,27,.45); }
+.price-card.featured{ border-color:var(--ink); box-shadow:0 24px 60px -30px rgba(20,22,27,.5); }
+.price-badge{ position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--emerald); color:#fff; font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; padding:.3rem .8rem; border-radius:999px; white-space:nowrap; }
+
+/* --- FAQ accordion ------------------------------------------------------ */
+.faq{ border:1px solid var(--line); border-radius:14px; background:#fff; overflow:hidden; }
+.faq + .faq{ margin-top:.75rem; }
+.faq summary{ list-style:none; cursor:pointer; padding:1.15rem 1.35rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; font-family:"Bricolage Grotesque"; font-weight:600; font-size:1.05rem; color:var(--ink); }
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary .chev{ transition:transform .3s var(--ease); color:var(--emerald-deep); flex:none; }
+.faq[open] summary .chev{ transform:rotate(45deg); }
+.faq .faq__body{ padding:0 1.35rem 1.25rem; color:var(--muted); }
+.faq[open] summary{ background:var(--mint); }
+
+/* --- Parallax stats band ------------------------------------------------ */
+.stats-parallax{
+  position:relative; overflow:hidden;
+  background:#14161B url("../img/parallax.jpg") center center / cover no-repeat fixed;
+}
+.stats-parallax__overlay{
+  position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(18,20,25,.90) 0%, rgba(18,20,25,.82) 100%);
+}
+.stats-parallax__overlay::after{
+  content:""; position:absolute; inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:36px 36px;
+  -webkit-mask-image:radial-gradient(120% 80% at 50% 50%, #000, transparent 75%);
+          mask-image:radial-gradient(120% 80% at 50% 50%, #000, transparent 75%);
+}
+.stat-num{ font-family:"Bricolage Grotesque"; font-weight:700; line-height:1; letter-spacing:-.03em; color:#fff;
+  font-size:clamp(2.6rem, 5vw, 4rem); }
+@media (max-width:860px){ .stats-parallax{ background-attachment:scroll; } }
+
+/* --- Filter chips (marketplace) ---------------------------------------- */
+.filter-chip{
+  font-size:.85rem; font-weight:600; padding:.5rem 1rem; border-radius:999px;
+  border:1px solid var(--line); background:#fff; color:var(--ink-soft); cursor:pointer;
+  transition:all .2s var(--ease); white-space:nowrap;
+}
+.filter-chip:hover{ border-color:var(--ink); }
+.filter-chip[aria-pressed="true"]{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+/* --- Accessibility ------------------------------------------------------ */
+a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+  outline:3px solid var(--emerald); outline-offset:2px; border-radius:6px;
+}
+.skip-link{ position:absolute; left:-999px; top:0; z-index:100; background:var(--ink); color:#fff; padding:.7rem 1.1rem; border-radius:0 0 10px 0; }
+.skip-link:focus{ left:0; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .reveal, [data-stagger] > *{ opacity:1 !important; transform:none !important; }
+}
